@@ -1,7 +1,11 @@
 terraform {
-  required_version = ">= 0.13.4"
+  required_version = ">= 1.5"
 
   required_providers {
-    aws = ">= 3.8"
+    aws = {
+      source = "hashicorp/aws"
+      # 6.10 added primary_network_interface on aws_instance.
+      version = ">= 6.10"
+    }
   }
 }
