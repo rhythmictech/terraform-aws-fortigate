@@ -1,17 +1,19 @@
 config system admin
-        edit admin
+    edit admin
         set password "${password}"
+    next
 end
 config system interface
-    edit "port1"
+%{ for nic in interfaces ~}
+    edit "port${nic.device_index + 1}"
         set vdom "root"
         set mode dhcp
-        set allowaccess ping https ssh fgfm
-        set defaultgw disable
+        set defaultgw ${nic.dhcp_default_gateway ? "enable" : "disable"}
+%{ if length(nic.allow_access) > 0 ~}
+        set allowaccess ${join(" ", nic.allow_access)}
+%{ else ~}
+        unset allowaccess
+%{ endif ~}
     next
-    edit "port2"
-        set vdom "root"
-        set mode dhcp
-        set allowaccess ping ssh https
-    next
+%{ endfor ~}
 end
