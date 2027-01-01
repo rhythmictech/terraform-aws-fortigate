@@ -10,13 +10,13 @@ module "firewall" {
 
   network_interfaces = {
     inside = {
-      device_index       = 0
+      device_index       = 1
       subnet_id          = "subnet-01234567891"
       security_group_ids = ["sg-01234567891"]
       allow_access       = ["ping", "https", "ssh"]
     }
     outside = {
-      device_index         = 1
+      device_index         = 0
       subnet_id            = "subnet-01234567890"
       security_group_ids   = ["sg-01234567890"]
       dhcp_default_gateway = true

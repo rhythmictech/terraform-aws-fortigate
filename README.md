@@ -16,19 +16,19 @@ The instance is protected against replacement: `prevent_destroy` is set, and cha
 ```hcl
 module "firewall" {
   source  = "rhythmictech/fortigate/aws"
-  version = "~> 0.2"
+  version = "~> 0.3"
 
   fortios_version = "7.6"
   instance_type   = "c6i.large"
 
   network_interfaces = {
     inside = {
-      device_index       = 0
+      device_index       = 1
       subnet_id          = "subnet-01234567891"
       security_group_ids = ["sg-01234567891"]
     }
     outside = {
-      device_index       = 1
+      device_index       = 0
       subnet_id          = "subnet-01234567890"
       security_group_ids = ["sg-01234567890"]
       eips               = { egress = { create = true } }
@@ -37,7 +37,9 @@ module "firewall" {
 }
 ```
 
-See `examples/snat-pools` for existing Elastic IPs on secondary private addresses.
+See `examples/snat-pools` for existing Elastic IPs on secondary private addresses, and `examples/complete` for a self-contained build to try in a sandbox account.
+
+A new FortiGate fetches its bootstrap config over `port1`. With `enable_auto_config`, give the interface at `device_index = 0` a path to S3: an Elastic IP, a NAT route or an S3 endpoint.
 
 ## Security groups
 
@@ -55,9 +57,9 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 - **The root volume is encrypted** by default. The log disk defined by the image follows the account-level EBS encryption default, which this module does not change.
 - **The image** is found by Marketplace product code and `fortios_version`, for x86 or Graviton according to the instance type. Use `override_ami` to pin one.
 
-## Upgrading from 0.1
+## Upgrading from 0.1 or 0.2
 
-0.2 is a breaking release, intended for new deployments. An instance built with 0.1 cannot be moved to 0.2 in place: the interfaces are now separate resources and the primary interface is attached explicitly, which Terraform sees as a replacement (and `prevent_destroy` refuses). Keep existing deployments pinned to `0.1.0`.
+0.3 is a breaking release, intended for new deployments. An instance built with an earlier release cannot be moved to 0.3 in place: the interfaces are now separate resources and the primary interface is attached explicitly, which Terraform sees as a replacement (and `prevent_destroy` refuses). Keep existing deployments pinned below 0.3 (`version = "< 0.3"`).
 
 - `internal_subnet_id` and `external_subnet_id` are replaced by `network_interfaces`.
 - The module no longer creates security groups. `vpc_id`, `allowed_admin_cidrs`, `allowed_admin_security_group_id` and `https_admin_port` are removed.
@@ -137,7 +139,7 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 | <a name="input_load_default_config"></a> [load\_default\_config](#input\_load\_default\_config) | Place a default configuration file in the config bucket with the specified name. It sets the admin password and, per interface, DHCP addressing and the `allow_access` list. | `bool` | `false` | no |
 | <a name="input_metadata_http_tokens"></a> [metadata\_http\_tokens](#input\_metadata\_http\_tokens) | `required` enforces IMDSv2 on the instance. Set to `optional` only for a FortiOS release that cannot bootstrap or use its AWS connector over IMDSv2. | `string` | `"required"` | no |
 | <a name="input_name"></a> [name](#input\_name) | Name of this Fortigate instance | `string` | `"fortigate"` | no |
-| <a name="input_network_interfaces"></a> [network\_interfaces](#input\_network\_interfaces) | Network interfaces to create and attach, keyed by a name of your choice. The interface with `device_index = 0` is the primary one and becomes `port1`; `device_index = 1` becomes `port2`, and so on.<br/><br/>- `device_index`: position on the instance. Exactly one interface must be 0, and each must be unique.<br/>- `subnet_id`: subnet for the interface.<br/>- `security_group_ids`: security groups for the interface. The module creates none.<br/>- `description`: description of the interface.<br/>- `private_ips`: private addresses in order; the first is the primary. Leave empty for one address assigned by AWS. List secondary addresses here to use them for SNAT pools or VIPs.<br/>- `source_dest_check`: leave `false` for interfaces that forward traffic.<br/>- `eips`: Elastic IPs to associate, keyed by a name of your choice. Each either names an existing `allocation_id` or sets `create = true` to have the module allocate one. `private_ip` chooses which private address it maps to; leave null for the primary.<br/>- `allow_access`: administrative access to allow on the interface in the default config (`load_default_config`). Any of `ping`, `https`, `ssh`, `fgfm`, `snmp`. Empty allows none.<br/>- `dhcp_default_gateway`: whether the interface takes its default route from DHCP in the default config. Set on the interface that faces the internet. | <pre>map(object({<br/>    device_index       = number<br/>    subnet_id          = string<br/>    security_group_ids = list(string)<br/>    description        = optional(string)<br/>    private_ips        = optional(list(string), [])<br/>    source_dest_check  = optional(bool, false)<br/>    eips = optional(map(object({<br/>      allocation_id = optional(string)<br/>      create        = optional(bool, false)<br/>      private_ip    = optional(string)<br/>    })), {})<br/>    allow_access         = optional(list(string), [])<br/>    dhcp_default_gateway = optional(bool, false)<br/>  }))</pre> | n/a | yes |
+| <a name="input_network_interfaces"></a> [network\_interfaces](#input\_network\_interfaces) | Network interfaces to create and attach, keyed by a name of your choice. The interface with `device_index = 0` is the primary one and becomes `port1`; `device_index = 1` becomes `port2`, and so on.<br/><br/>- `device_index`: position on the instance. Exactly one interface must be 0, and each must be unique. A new FortiGate fetches its bootstrap config over `port1`, so with `enable_auto_config` the interface at index 0 needs a path to S3 (an Elastic IP, a NAT route or an S3 endpoint).<br/>- `subnet_id`: subnet for the interface.<br/>- `security_group_ids`: security groups for the interface. The module creates none.<br/>- `description`: description of the interface.<br/>- `private_ips`: private addresses in order; the first is the primary. Leave empty for one address assigned by AWS. List secondary addresses here to use them for SNAT pools or VIPs.<br/>- `source_dest_check`: leave `false` for interfaces that forward traffic.<br/>- `eips`: Elastic IPs to associate, keyed by a name of your choice. Each either names an existing `allocation_id` or sets `create = true` to have the module allocate one. `private_ip` chooses which private address it maps to; leave null for the primary.<br/>- `allow_access`: administrative access to allow on the interface in the default config (`load_default_config`). Any of `ping`, `https`, `ssh`, `fgfm`, `snmp`. Empty allows none.<br/>- `dhcp_default_gateway`: whether the interface takes its default route from DHCP in the default config. Set on the interface that faces the internet. | <pre>map(object({<br/>    device_index       = number<br/>    subnet_id          = string<br/>    security_group_ids = list(string)<br/>    description        = optional(string)<br/>    private_ips        = optional(list(string), [])<br/>    source_dest_check  = optional(bool, false)<br/>    eips = optional(map(object({<br/>      allocation_id = optional(string)<br/>      create        = optional(bool, false)<br/>      private_ip    = optional(string)<br/>    })), {})<br/>    allow_access         = optional(list(string), [])<br/>    dhcp_default_gateway = optional(bool, false)<br/>  }))</pre> | n/a | yes |
 | <a name="input_override_ami"></a> [override\_ami](#input\_override\_ami) | Specify to force a specific AMI | `string` | `""` | no |
 | <a name="input_root_volume_encrypted"></a> [root\_volume\_encrypted](#input\_root\_volume\_encrypted) | Encrypt the root volume. The image's log disk follows the account's EBS encryption default; this module does not change it. | `bool` | `true` | no |
 | <a name="input_root_volume_kms_key_id"></a> [root\_volume\_kms\_key\_id](#input\_root\_volume\_kms\_key\_id) | KMS key ARN for the root volume. Null uses the account's default EBS key. | `string` | `null` | no |

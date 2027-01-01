@@ -49,7 +49,7 @@ variable "network_interfaces" {
   description = <<-EOT
     Network interfaces to create and attach, keyed by a name of your choice. The interface with `device_index = 0` is the primary one and becomes `port1`; `device_index = 1` becomes `port2`, and so on.
 
-    - `device_index`: position on the instance. Exactly one interface must be 0, and each must be unique.
+    - `device_index`: position on the instance. Exactly one interface must be 0, and each must be unique. A new FortiGate fetches its bootstrap config over `port1`, so with `enable_auto_config` the interface at index 0 needs a path to S3 (an Elastic IP, a NAT route or an S3 endpoint).
     - `subnet_id`: subnet for the interface.
     - `security_group_ids`: security groups for the interface. The module creates none.
     - `description`: description of the interface.
