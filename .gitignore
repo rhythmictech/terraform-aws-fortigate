@@ -13,3 +13,6 @@
 
 # temp folders
 tmp
+
+# modules should not submit lock files
+.terraform.lock.hcl
