@@ -58,6 +58,11 @@ module "keypair" {
   tags        = var.tags
 }
 
+# Requiring IMDSv2 or encrypting the root volume would change, or force the
+# replacement of, firewalls already built with this module, so neither is done
+# in this release.
+#trivy:ignore:AWS-0028
+#trivy:ignore:AWS-0131
 resource "aws_instance" "this" {
   ami                    = local.ami
   ebs_optimized          = true

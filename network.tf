@@ -10,7 +10,7 @@ resource "aws_security_group" "internal" {
 }
 
 resource "aws_security_group_rule" "allow_all_internal" {
-  cidr_blocks       = ["0.0.0.0/0"] #tfsec:ignore:AWS006
+  cidr_blocks       = ["0.0.0.0/0"] #trivy:ignore:AWS-0107
   description       = "Allow internal access to firewall"
   from_port         = 0
   protocol          = "-1"
@@ -20,7 +20,7 @@ resource "aws_security_group_rule" "allow_all_internal" {
 }
 
 resource "aws_security_group_rule" "allow_all_out_internal" {
-  cidr_blocks       = ["0.0.0.0/0"] #tfsec:ignore:AWS007
+  cidr_blocks       = ["0.0.0.0/0"] #trivy:ignore:AWS-0104
   description       = "Allow internal access from firewall"
   from_port         = 0
   protocol          = "-1"
@@ -41,7 +41,7 @@ resource "aws_security_group" "external" {
 }
 
 resource "aws_security_group_rule" "allow_fortiguard" {
-  cidr_blocks       = ["0.0.0.0/0"] #tfsec:ignore:AWS006
+  cidr_blocks       = ["0.0.0.0/0"] #trivy:ignore:AWS-0107
   description       = "Allow FortiGate access"
   from_port         = 541
   protocol          = "tcp"
@@ -51,7 +51,7 @@ resource "aws_security_group_rule" "allow_fortiguard" {
 }
 
 resource "aws_security_group_rule" "allow_admin_https" {
-  cidr_blocks       = var.allowed_admin_cidrs #tfsec:ignore:AWS006
+  cidr_blocks       = var.allowed_admin_cidrs #trivy:ignore:AWS-0107
   description       = "Allow administrative access from allowed CIDRs (HTTPS)"
   from_port         = var.https_admin_port
   protocol          = "tcp"
@@ -61,7 +61,7 @@ resource "aws_security_group_rule" "allow_admin_https" {
 }
 
 resource "aws_security_group_rule" "allow_admin_ssh" {
-  cidr_blocks       = var.allowed_admin_cidrs #tfsec:ignore:AWS006
+  cidr_blocks       = var.allowed_admin_cidrs #trivy:ignore:AWS-0107
   description       = "Allow administrative access from allowed CIDRs (SSH)"
   from_port         = 22
   protocol          = "tcp"
@@ -95,7 +95,7 @@ resource "aws_security_group_rule" "allow_admin_ssh_sgs" {
 }
 
 resource "aws_security_group_rule" "allow_all_out_external" {
-  cidr_blocks       = ["0.0.0.0/0"] #tfsec:ignore:AWS007
+  cidr_blocks       = ["0.0.0.0/0"] #trivy:ignore:AWS-0104
   description       = "Allow outbound egress for firewall"
   from_port         = 0
   protocol          = "-1"

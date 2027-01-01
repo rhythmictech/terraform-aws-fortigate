@@ -1,4 +1,6 @@
-#tfsec:ignore:AWS002
+# Access logging and a customer managed key are left to the caller.
+#trivy:ignore:AWS-0089
+#trivy:ignore:AWS-0132
 resource "aws_s3_bucket" "config" {
   count  = var.create_config_bucket ? 1 : 0
   bucket = var.config_bucket_name
