@@ -32,27 +32,27 @@ For production use, it is recommended to change the password after provisioning 
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 0.13.4 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 3.8 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 3.8 |
 
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | <a name="module_fortigate_password"></a> [fortigate\_password](#module\_fortigate\_password) | rhythmictech/secretsmanager-random-secret/aws | ~> 1.4 |
 | <a name="module_keypair"></a> [keypair](#module\_keypair) | rhythmictech/secretsmanager-keypair/aws | ~> 0.0.4 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_eip.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip) | resource |
 | [aws_eip_association.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip_association) | resource |
 | [aws_iam_instance_profile.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_instance_profile) | resource |
@@ -88,7 +88,7 @@ For production use, it is recommended to change the password after provisioning 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_allowed_admin_cidrs"></a> [allowed\_admin\_cidrs](#input\_allowed\_admin\_cidrs) | Public CIDRs that will be able to access the FortiGate admin ports | `list(string)` | <pre>[<br/>  "0.0.0.0/0"<br/>]</pre> | no |
 | <a name="input_allowed_admin_security_group_id"></a> [allowed\_admin\_security\_group\_id](#input\_allowed\_admin\_security\_group\_id) | Security group allowed to access admininstrative ports | `string` | `null` | no |
 | <a name="input_ami_account_id"></a> [ami\_account\_id](#input\_ami\_account\_id) | AWS account holding Fortinet AMI (GovCloud uses `874634375141`) | `string` | `"679593333241"` | no |
@@ -121,7 +121,7 @@ For production use, it is recommended to change the password after provisioning 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_eip_fortigate"></a> [eip\_fortigate](#output\_eip\_fortigate) | Elastic IP address of firewall |
 | <a name="output_instance_fortigate"></a> [instance\_fortigate](#output\_instance\_fortigate) | Fortigate Instance ID |
 | <a name="output_instance_fortigate_primary_network_interface_id"></a> [instance\_fortigate\_primary\_network\_interface\_id](#output\_instance\_fortigate\_primary\_network\_interface\_id) | Primary ENI ID (attach route tables to this) |
