@@ -84,14 +84,14 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 ## Modules
 
 | Name | Source | Version |
-|------|--------|---------|
+| ---- | ------ | ------- |
 | <a name="module_fortigate_password"></a> [fortigate\_password](#module\_fortigate\_password) | rhythmictech/secretsmanager-random-secret/aws | ~> 1.4 |
 | <a name="module_keypair"></a> [keypair](#module\_keypair) | rhythmictech/secretsmanager-keypair/aws | ~> 0.0.4 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_eip.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip) | resource |
 | [aws_eip_association.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/eip_association) | resource |
 | [aws_iam_instance_profile.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_instance_profile) | resource |
