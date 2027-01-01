@@ -71,14 +71,14 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.10 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.10 |
 
 ## Modules
@@ -119,7 +119,7 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_config_bucket_config_file"></a> [config\_bucket\_config\_file](#input\_config\_bucket\_config\_file) | Name of the configuration file in the S3 bucket | `string` | `"fortigate.conf"` | no |
 | <a name="input_config_bucket_kms_key_arn"></a> [config\_bucket\_kms\_key\_arn](#input\_config\_bucket\_kms\_key\_arn) | KMS key ARN for the config bucket created by this module. Null uses the AWS managed S3 key. | `string` | `null` | no |
 | <a name="input_config_bucket_license_file"></a> [config\_bucket\_license\_file](#input\_config\_bucket\_license\_file) | Name of the license file (leave blank if using on demand) | `string` | `""` | no |
@@ -150,7 +150,7 @@ With `load_default_config`, the module writes a starting config to the bucket: t
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_eips"></a> [eips](#output\_eips) | Elastic IPs associated with the firewall, keyed `<interface>/<eip>` |
 | <a name="output_iam_role_arn"></a> [iam\_role\_arn](#output\_iam\_role\_arn) | ARN of the instance role |
 | <a name="output_iam_role_name"></a> [iam\_role\_name](#output\_iam\_role\_name) | Name of the instance role, for attaching further policies |
